@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router';
-import { SiGmail } from 'react-icons/si';
 import PageLayout from '../components/shared/PageLayout';
 import LiquidSelect from '../components/shared/LiquidSelect';
+import { useLeadForm } from '../lib/useLeadForm';
 import { DIAL_CODE_OPTIONS } from '../data/countryCodes';
 
 type Step = 1 | 2 | 3 | 4;
@@ -10,6 +10,7 @@ type Step = 1 | 2 | 3 | 4;
 export default function Connect() {
   const [step, setStep] = useState<Step>(1);
   const [step1Error, setStep1Error] = useState<string | null>(null);
+  const { sending, error, sendLead } = useLeadForm();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -66,6 +67,37 @@ export default function Connect() {
       ...prev,
       [key]: (prev[key] as string[]).filter((_, i) => i !== index),
     }));
+  };
+
+  const handleConfirm = async () => {
+    const paragraphs = (list: string[]) => list.filter((p) => p.trim()).join('\n');
+    const sent = await sendLead({
+      form: 'Founder application',
+      name: formData.fullName,
+      email: formData.email,
+      phone: `${formData.mobileCountryCode} ${formData.mobileNumber}`.trim(),
+      country: formData.country,
+      regarding: formData.supportRequired,
+      message: paragraphs(formData.supportParagraphs),
+      details: {
+        LinkedIn: formData.linkedin,
+        'Company name': formData.companyName,
+        Industry: formData.industry,
+        'Company size': formData.companySize,
+        'Company country': formData.companyCountry,
+        'Company state': formData.companyState,
+        'Company city': formData.companyCity,
+        'About company': paragraphs(formData.aboutParagraphs),
+        Vision: paragraphs(formData.visionParagraphs),
+        'Company email': formData.contactEmail,
+        'Company phone': formData.contactNumber,
+        Address: formData.address,
+        'Google Map': formData.googleMapUrl,
+        'Registered name': formData.registeredName,
+        'Copyright text': formData.copyrightText,
+      },
+    });
+    if (sent) setStep(4);
   };
 
   return (
@@ -186,6 +218,7 @@ export default function Connect() {
                 onClick={() => {
                   if (!formData.fullName.trim()) return setStep1Error('Full Name is required.');
                   if (!formData.email.trim()) return setStep1Error('Email is required.');
+                  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(formData.email.trim())) return setStep1Error('Please enter a valid email.');
                   if (!formData.mobileNumber.trim()) return setStep1Error('Mobile Number is required.');
                   setStep1Error(null);
                   setStep(2);
@@ -334,9 +367,10 @@ export default function Connect() {
             <p className="text-base mb-6">Please confirm your submission.</p>
 
             <div className="flex justify-between">
-              <button onClick={() => setStep(2)} className="yellow-btn">Back</button>
-              <button onClick={() => setStep(4)} className="yellow-btn">Confirm</button>
+              <button onClick={() => setStep(2)} disabled={sending} className="yellow-btn disabled:opacity-60">Back</button>
+              <button onClick={handleConfirm} disabled={sending} className="yellow-btn disabled:opacity-60">{sending ? 'Sending...' : 'Confirm'}</button>
             </div>
+            {error && <p role="alert" className="text-center text-red-500 text-sm mt-6">{error}</p>}
           </div>
         )}
 
@@ -346,24 +380,10 @@ export default function Connect() {
             <h2 className="text-4xl md:text-5xl font-bold mb-10 text-center">You&apos;re All Set!</h2>
 
             <p className="text-lg md:text-xl font-medium leading-relaxed mb-4">
-              An email has been sent to your email address containing all the further process for the activation. Our team will reach out to you shortly for more details and will guide you further within 48 hours.
+              We have received your application. Our team will reach out to you shortly for more details and will guide you further within 48 hours.
             </p>
             <p className="text-lg md:text-xl font-medium leading-relaxed mb-6">
               Please let us know if there is any more queries from your side, or you can contact us at : response@thebridg.com
-            </p>
-
-            <a
-              href="https://gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-lg hover:opacity-70 transition-opacity mb-6"
-            >
-              <SiGmail size={26} color="#EA4335" />
-              <span className="underline">Open Gmail</span>
-            </a>
-
-            <p className="text-base md:text-lg mb-8">
-              Did not receive an email? Please check your spam folder.
             </p>
 
             <div className="flex justify-center">

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useParams } from 'react-router';
 import PageLayout from '../components/shared/PageLayout';
 import LiquidSelect from '../components/shared/LiquidSelect';
+import { useLeadForm } from '../lib/useLeadForm';
 
 const companiesData: Record<string, {
   name: string;
@@ -67,6 +68,23 @@ export default function CompanyDetail() {
   const [partnershipType, setPartnershipType] = useState('');
   const [country, setCountry] = useState('');
   const [city, setCity] = useState('');
+  const [sent, setSent] = useState(false);
+  const { sending, error, sendLead } = useLeadForm();
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const text = (key: string) => String(data.get(key) ?? '');
+    setSent(await sendLead({
+      form: 'Company introduction',
+      name: text('name'),
+      email: text('email'),
+      phone: text('phone'),
+      country,
+      regarding: company.name,
+      details: { 'Partnership type': partnershipType, City: city },
+    }));
+  };
 
   return (
     <PageLayout>
@@ -125,6 +143,12 @@ export default function CompanyDetail() {
             <h3 className="block w-fit mx-auto text-2xl font-bold uppercase tracking-wider mb-8 border-b-2 border-[#1A1A1A] pb-1">
               GET INTRODUCED TO {company.name}
             </h3>
+            {sent ? (
+              <p role="status" className="text-center text-lg" style={{ color: '#00A868' }}>
+                Thank you! We have received your details and will get back to you shortly.
+              </p>
+            ) : (
+            <form onSubmit={handleSubmit}>
             <div className="grid grid-cols-2 gap-x-10 gap-y-6">
               <LiquidSelect
                 placeholder="Partnership type"
@@ -136,9 +160,9 @@ export default function CompanyDetail() {
                   { value: 'collaboration', label: 'Collaboration' },
                 ]}
               />
-              <input type="text" placeholder="Full Name" className="form-input-underline" />
-              <input type="email" placeholder="Email" className="form-input-underline" />
-              <input type="tel" placeholder="Phone Number" className="form-input-underline" />
+              <input type="text" name="name" placeholder="Full Name" required className="form-input-underline" />
+              <input type="email" name="email" placeholder="Email" required className="form-input-underline" />
+              <input type="tel" name="phone" placeholder="Phone Number" className="form-input-underline" />
               <LiquidSelect
                 placeholder="Country"
                 value={country}
@@ -170,9 +194,12 @@ export default function CompanyDetail() {
                 ]}
               />
             </div>
+            {error && <p role="alert" className="text-center text-red-500 text-sm mt-6">{error}</p>}
             <div className="flex justify-center pt-10">
-              <button className="yellow-btn">Submit</button>
+              <button type="submit" disabled={sending} className="yellow-btn disabled:opacity-60">{sending ? 'Sending...' : 'Submit'}</button>
             </div>
+            </form>
+            )}
           </div>
         </div>
       </div>

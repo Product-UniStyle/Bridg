@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router';
 import { X, Check } from 'lucide-react';
 import PageLayout from '../components/shared/PageLayout';
 import LiquidSelect from '../components/shared/LiquidSelect';
+import { useLeadForm } from '../lib/useLeadForm';
 
 const jobsData: Record<string, {
   title: string;
@@ -141,6 +142,7 @@ export default function JobDetail() {
     message: '',
   });
   const [showSuccess, setShowSuccess] = useState(false);
+  const { sending, error, sendLead } = useLeadForm();
 
   const updateField = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -150,9 +152,34 @@ export default function JobDetail() {
     setFormData((prev) => ({ ...prev, resume: e.target.files?.[0] || null }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setShowSuccess(true);
+    const sent = await sendLead(
+      {
+        form: 'Job application',
+        name: formData.name,
+        email: formData.email,
+        phone: formData.mobile,
+        regarding: job.title,
+        message: formData.message,
+        details: {
+          'Date of birth': formData.dob,
+          'Current location': formData.location,
+          'Experience (years)': formData.experience,
+          LinkedIn: formData.linkedin,
+          'Current monthly salary': formData.currentSalary,
+          'Expected monthly salary': formData.expectedSalary,
+          'Can join': formData.joinTime,
+          'Willing to relocate': formData.relocate,
+          'Who are you as a person': formData.personality,
+          'Skill set': formData.skills,
+          'Why consider you': formData.reason,
+          'Willing to bootstrap': formData.bootstrap,
+        },
+      },
+      formData.resume,
+    );
+    if (sent) setShowSuccess(true);
   };
 
   return (
@@ -247,6 +274,7 @@ export default function JobDetail() {
               <input
                 type="text"
                 placeholder="Full Name"
+                required
                 className="form-input-underline"
                 value={formData.name}
                 onChange={(e) => updateField('name', e.target.value)}
@@ -254,6 +282,7 @@ export default function JobDetail() {
               <input
                 type="email"
                 placeholder="Email"
+                required
                 className="form-input-underline"
                 value={formData.email}
                 onChange={(e) => updateField('email', e.target.value)}
@@ -375,8 +404,9 @@ export default function JobDetail() {
                 onChange={(e) => updateField('message', e.target.value)}
               />
             </div>
+            {error && <p role="alert" className="text-center text-red-500 text-sm mt-6">{error}</p>}
             <div className="flex justify-center pt-10">
-              <button type="submit" className="yellow-btn">Submit</button>
+              <button type="submit" disabled={sending} className="yellow-btn disabled:opacity-60">{sending ? 'Sending...' : 'Submit'}</button>
             </div>
           </form>
         )}

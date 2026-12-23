@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { X, Check } from 'lucide-react';
 import PageLayout from '../components/shared/PageLayout';
 import LiquidSelect from '../components/shared/LiquidSelect';
+import { useLeadForm } from '../lib/useLeadForm';
 import { DIAL_CODE_OPTIONS } from '../data/countryCodes';
 
 export default function Invest() {
@@ -13,13 +14,23 @@ export default function Invest() {
     message: '',
   });
   const [showSuccess, setShowSuccess] = useState(false);
+  const { sending, error, sendLead } = useLeadForm();
 
   const updateField = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const sent = await sendLead({
+      form: 'Partner / Investor',
+      name: formData.name,
+      email: formData.email,
+      phone: `${formData.mobileCountryCode} ${formData.mobileNumber}`.trim(),
+      message: formData.message,
+    });
+    if (!sent) return;
+    setFormData({ name: '', email: '', mobileCountryCode: '', mobileNumber: '', message: '' });
     setShowSuccess(true);
   };
 
@@ -55,6 +66,7 @@ export default function Invest() {
               <input
                 type="text"
                 placeholder="Name"
+                required
                 className="form-input-underline"
                 value={formData.name}
                 onChange={(e) => updateField('name', e.target.value)}
@@ -62,6 +74,7 @@ export default function Invest() {
               <input
                 type="email"
                 placeholder="Email"
+                required
                 className="form-input-underline"
                 value={formData.email}
                 onChange={(e) => updateField('email', e.target.value)}
@@ -91,8 +104,9 @@ export default function Invest() {
               />
             </div>
 
+            {error && <p role="alert" className="text-center text-red-500 text-sm mt-6">{error}</p>}
             <div className="flex justify-center pt-8">
-              <button type="submit" className="yellow-btn">Submit</button>
+              <button type="submit" disabled={sending} className="yellow-btn disabled:opacity-60">{sending ? 'Sending...' : 'Submit'}</button>
             </div>
           </form>
         </div>
