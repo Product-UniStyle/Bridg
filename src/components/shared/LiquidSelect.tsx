@@ -4,6 +4,8 @@ import { ChevronDown, Search } from 'lucide-react';
 interface Option {
   value: string;
   label: string;
+  /** Shorter text for the closed box, if the label is long. */
+  selectedLabel?: string;
 }
 
 interface LiquidSelectProps {
@@ -12,9 +14,10 @@ interface LiquidSelectProps {
   options: Option[];
   placeholder: string;
   triggerClassName?: string;
+  id?: string;
 }
 
-export default function LiquidSelect({ value, onChange, options, placeholder, triggerClassName }: LiquidSelectProps) {
+export default function LiquidSelect({ value, onChange, options, placeholder, triggerClassName, id }: LiquidSelectProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const ref = useRef<HTMLDivElement>(null);
@@ -42,12 +45,13 @@ export default function LiquidSelect({ value, onChange, options, placeholder, tr
   return (
     <div ref={ref} className="relative w-full">
       <button
+        id={id}
         type="button"
         onClick={() => setOpen((o) => !o)}
         className={`${triggerClassName ?? 'form-input-underline'} flex items-center justify-between gap-2 cursor-pointer text-left`}
       >
         <span className={selected ? '' : 'text-[#999]'}>
-          {selected ? selected.label : placeholder}
+          {selected ? selected.selectedLabel ?? selected.label : placeholder}
         </span>
         <ChevronDown size={16} className={`shrink-0 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
       </button>

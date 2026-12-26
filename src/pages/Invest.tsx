@@ -5,32 +5,66 @@ import LiquidSelect from '../components/shared/LiquidSelect';
 import { useLeadForm } from '../lib/useLeadForm';
 import { DIAL_CODE_OPTIONS } from '../data/countryCodes';
 
+type Field = 'name' | 'email' | 'mobileCountryCode' | 'mobileNumber' | 'message';
+type FormData = Record<Field, string>;
+
+const EMPTY: FormData = { name: '', email: '', mobileCountryCode: '', mobileNumber: '', message: '' };
+
+function findErrors(data: FormData): Partial<FormData> {
+  const errors: Partial<FormData> = {};
+  if (!data.name.trim()) errors.name = 'Please enter your name.';
+  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(data.email.trim())) {
+    errors.email = 'Please enter a valid email, like name@example.com.';
+  }
+  if (!data.mobileCountryCode) errors.mobileCountryCode = 'Please choose your country code.';
+  const digits = data.mobileNumber.replace(/\D/g, '');
+  if (!/^[\d\s()-]+$/.test(data.mobileNumber.trim()) || digits.length < 6 || digits.length > 14) {
+    errors.mobileNumber = 'Please enter a valid mobile number, without the country code.';
+  }
+  if (!data.message.trim()) errors.message = 'Please tell us how you would like to partner.';
+  return errors;
+}
+
+function FieldError({ field, text }: { field: Field; text?: string }) {
+  if (!text) return null;
+  return <p id={`invest-${field}-error`} className="text-red-600 text-xs mt-1">{text}</p>;
+}
+
 export default function Invest() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    mobileCountryCode: '',
-    mobileNumber: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState<FormData>(EMPTY);
+  const [fieldErrors, setFieldErrors] = useState<Partial<FormData>>({});
   const [showSuccess, setShowSuccess] = useState(false);
   const { sending, error, sendLead } = useLeadForm();
 
-  const updateField = (field: string, value: string) => {
+  const updateField = (field: Field, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
+    setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
   };
+
+  const errorProps = (field: Field) => ({
+    id: `invest-${field}`,
+    'aria-invalid': Boolean(fieldErrors[field]),
+    'aria-describedby': fieldErrors[field] ? `invest-${field}-error` : undefined,
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const errors = findErrors(formData);
+    setFieldErrors(errors);
+    const firstWrong = Object.keys(errors)[0];
+    if (firstWrong) {
+      document.getElementById(`invest-${firstWrong}`)?.focus();
+      return;
+    }
     const sent = await sendLead({
       form: 'Partner / Investor',
       name: formData.name,
       email: formData.email,
-      phone: `${formData.mobileCountryCode} ${formData.mobileNumber}`.trim(),
+      phone: `${formData.mobileCountryCode} ${formData.mobileNumber.trim()}`,
       message: formData.message,
     });
     if (!sent) return;
-    setFormData({ name: '', email: '', mobileCountryCode: '', mobileNumber: '', message: '' });
+    setFormData(EMPTY);
     setShowSuccess(true);
   };
 
@@ -57,51 +91,71 @@ export default function Invest() {
           </div>
 
           {/* Right: contact box */}
-          <form onSubmit={handleSubmit} className="rounded-lg p-8 md:p-10 w-full max-w-[460px]">
+          <form onSubmit={handleSubmit} noValidate className="rounded-lg px-2 py-8 md:p-10 w-full max-w-[460px]">
             <h2 className="text-xl md:text-2xl text-center uppercase tracking-wide text-[#666] mb-8">
               Partner With BRIDG
             </h2>
 
             <div className="space-y-6">
-              <input
-                type="text"
-                placeholder="Name"
-                required
-                className="form-input-underline"
-                value={formData.name}
-                onChange={(e) => updateField('name', e.target.value)}
-              />
-              <input
-                type="email"
-                placeholder="Email"
-                required
-                className="form-input-underline"
-                value={formData.email}
-                onChange={(e) => updateField('email', e.target.value)}
-              />
-              <div className="flex gap-3">
-                <div className="w-28 shrink-0">
-                  <LiquidSelect
-                    placeholder="Code"
-                    value={formData.mobileCountryCode}
-                    onChange={(v) => updateField('mobileCountryCode', v)}
-                    options={DIAL_CODE_OPTIONS}
+              <div>
+                <input
+                  {...errorProps('name')}
+                  type="text"
+                  placeholder="Name *"
+                  required
+                  className="form-input-underline"
+                  value={formData.name}
+                  onChange={(e) => updateField('name', e.target.value)}
+                />
+                <FieldError field="name" text={fieldErrors.name} />
+              </div>
+              <div>
+                <input
+                  {...errorProps('email')}
+                  type="email"
+                  placeholder="Email *"
+                  required
+                  className="form-input-underline"
+                  value={formData.email}
+                  onChange={(e) => updateField('email', e.target.value)}
+                />
+                <FieldError field="email" text={fieldErrors.email} />
+              </div>
+              <div>
+                <div className="flex gap-3">
+                  <div className="w-24 md:w-28 shrink-0">
+                    <LiquidSelect
+                      id="invest-mobileCountryCode"
+                      placeholder="Code *"
+                      value={formData.mobileCountryCode}
+                      onChange={(v) => updateField('mobileCountryCode', v)}
+                      options={DIAL_CODE_OPTIONS}
+                    />
+                  </div>
+                  <input
+                    {...errorProps('mobileNumber')}
+                    type="tel"
+                    placeholder="Mobile Number *"
+                    required
+                    className="form-input-underline flex-1 min-w-0"
+                    value={formData.mobileNumber}
+                    onChange={(e) => updateField('mobileNumber', e.target.value)}
                   />
                 </div>
-                <input
-                  type="tel"
-                  placeholder="Mobile Number"
-                  className="form-input-underline flex-1 min-w-0"
-                  value={formData.mobileNumber}
-                  onChange={(e) => updateField('mobileNumber', e.target.value)}
-                />
+                <FieldError field="mobileCountryCode" text={fieldErrors.mobileCountryCode} />
+                <FieldError field="mobileNumber" text={fieldErrors.mobileNumber} />
               </div>
-              <textarea
-                placeholder="Message"
-                className="form-input-underline resize-none h-12"
-                value={formData.message}
-                onChange={(e) => updateField('message', e.target.value)}
-              />
+              <div>
+                <textarea
+                  {...errorProps('message')}
+                  placeholder="Message *"
+                  required
+                  className="form-input-underline resize-none h-20"
+                  value={formData.message}
+                  onChange={(e) => updateField('message', e.target.value)}
+                />
+                <FieldError field="message" text={fieldErrors.message} />
+              </div>
             </div>
 
             {error && <p role="alert" className="text-center text-red-500 text-sm mt-6">{error}</p>}
