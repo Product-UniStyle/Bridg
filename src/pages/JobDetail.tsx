@@ -287,14 +287,15 @@ export default function JobDetail() {
                 value={formData.email}
                 onChange={(e) => updateField('email', e.target.value)}
               />
-              <input
-                type="date"
-                placeholder="Date of Birth"
-                aria-label="Date of Birth"
-                className="form-input-underline"
-                value={formData.dob}
-                onChange={(e) => updateField('dob', e.target.value)}
-              />
+              <label className="form-input-underline flex items-center justify-between gap-4 focus-within:border-[#00A868]">
+                <span className="shrink-0 text-[#999]">Date of Birth</span>
+                <input
+                  type="date"
+                  className="min-w-0 bg-transparent outline-none"
+                  value={formData.dob}
+                  onChange={(e) => updateField('dob', e.target.value)}
+                />
+              </label>
               <input
                 type="tel"
                 placeholder="Mobile Number"

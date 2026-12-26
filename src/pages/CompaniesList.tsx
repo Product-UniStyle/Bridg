@@ -34,9 +34,9 @@ export default function CompaniesList() {
         </div>
 
         {/* Table Header */}
-        <div className="grid grid-cols-3 gap-4 pb-4 border-b-2 border-[#1A1A1A] text-center">
+        <div className="grid grid-cols-[1fr_auto] md:grid-cols-3 gap-4 pb-4 border-b-2 border-[#1A1A1A] md:text-center">
           <span className="text-sm font-semibold uppercase tracking-wider">COMPANY NAME</span>
-          <span className="text-sm font-semibold uppercase tracking-wider">SHORT DESCRIPTION</span>
+          <span className="hidden md:inline text-sm font-semibold uppercase tracking-wider">SHORT DESCRIPTION</span>
           <span className="text-sm font-semibold uppercase tracking-wider">CURRENT STAGE</span>
         </div>
 
@@ -45,10 +45,10 @@ export default function CompaniesList() {
           <Link
             to={`/company/${company.slug}`}
             key={company.slug}
-            className="grid grid-cols-3 gap-4 py-8 border-b-2 border-[#1A1A1A] items-center text-center hover:bg-black/5 transition-colors"
+            className="grid grid-cols-[1fr_auto] md:grid-cols-3 gap-x-4 gap-y-3 py-6 md:py-8 border-b-2 border-[#1A1A1A] items-center md:text-center hover:bg-black/5 transition-colors"
           >
             <span className="text-base font-normal uppercase">{company.name}</span>
-            <span className="text-xs text-[#1A1A1A]">{company.desc}</span>
+            <span className="order-last col-span-2 text-base md:order-none md:col-span-1 md:text-xs text-[#1A1A1A]">{company.desc}</span>
             <span className="text-sm font-medium uppercase tracking-wider">EARLY</span>
           </Link>
         ))}

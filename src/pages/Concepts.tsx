@@ -64,7 +64,8 @@ function ScreenshotConceptCard({ concept }: { concept: Concept }) {
       <Link
         to="/connect"
         aria-label="Apply"
-        className="absolute cursor-pointer"
+        /* On phones the drawn button is very small, so the tap area reaches past it. */
+        className="absolute cursor-pointer before:absolute before:content-[''] before:-inset-x-2 before:-top-6 before:-bottom-1 md:before:hidden"
         style={{
           left: `${concept.applyBox.left}%`,
           top: `${concept.applyBox.top}%`,

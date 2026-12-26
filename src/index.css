@@ -91,14 +91,14 @@
   }
 
   .form-input-underline {
-    @apply w-full py-2 bg-transparent border-0 border-b-2 border-[#666] text-sm outline-none transition-colors duration-200 placeholder:text-[#999];
+    @apply w-full py-2 bg-transparent border-0 border-b-2 border-[#666] text-base md:text-sm outline-none transition-colors duration-200 placeholder:text-[#999];
   }
   .form-input-underline:focus {
     border-bottom-color: #00A868;
   }
 
   .form-input-box {
-    @apply w-full px-4 py-3 bg-transparent border border-[#E0E0E0] rounded text-sm outline-none transition-colors duration-200 placeholder:text-[#999];
+    @apply w-full px-4 py-3 bg-transparent border border-[#E0E0E0] rounded text-base md:text-sm outline-none transition-colors duration-200 placeholder:text-[#999];
   }
   .form-input-box:focus {
     border-color: #00A868;

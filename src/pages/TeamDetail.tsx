@@ -116,7 +116,7 @@ export default function TeamDetail() {
           </div>
 
           {/* Row 2, Col 2 - Connect Form */}
-          <div className="rounded-lg p-8 mt-12">
+          <div className="rounded-lg px-2 py-8 md:p-8 mt-12">
             <h3 className="block w-fit mx-auto text-2xl font-bold uppercase tracking-wider mb-8 border-b-2 border-[#1A1A1A] pb-1">
               CONNECT WITH {member.name}!
             </h3>
@@ -126,7 +126,7 @@ export default function TeamDetail() {
               </p>
             ) : (
             <form onSubmit={handleSubmit}>
-            <div className="grid grid-cols-2 gap-x-10 gap-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
               <input type="text" name="name" placeholder="Full Name" required className="form-input-underline" />
               <input type="email" name="email" placeholder="Email" required className="form-input-underline" />
               <input type="tel" name="phone" placeholder="Phone Number" className="form-input-underline" />

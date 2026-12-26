@@ -64,7 +64,7 @@ export default function Companies() {
                     alt={company.name}
                     className="absolute inset-0 w-full h-full object-cover"
                   />
-                  <h3 className="relative z-10 text-3xl md:text-5xl font-bold text-[#1A1A1A] uppercase tracking-wide">
+                  <h3 className="relative z-10 text-2xl min-[375px]:text-3xl md:text-5xl font-bold text-[#1A1A1A] uppercase tracking-wide">
                     {company.name}
                   </h3>
                 </div>
@@ -81,7 +81,7 @@ export default function Companies() {
                   </p>
                 </div>
                 <div className="hidden md:block w-0.5 bg-[#BBBBBB]" />
-                <div className="flex flex-col items-center text-center h-full">
+                <div className="flex flex-col md:items-center md:text-center h-full">
                   <p className="text-base md:text-lg font-bold uppercase tracking-wider mb-2" style={{ color: '#00A868' }}>
                     Company Status:
                   </p>

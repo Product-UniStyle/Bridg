@@ -92,7 +92,7 @@ export default function CompanyDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-10 mb-20 md:mb-24 lg:items-center">
           {/* Col 1 - Name/Category/Website */}
           <div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 -mt-6 md:-mt-10" style={{ color: '#00A868' }}>
+            <h1 className="text-[28px] min-[375px]:text-4xl md:text-6xl font-bold mb-6 -mt-6 md:-mt-10" style={{ color: '#00A868' }}>
               {company.name}
             </h1>
             <div className="relative inline-block mb-8">
@@ -101,7 +101,7 @@ export default function CompanyDetail() {
                 <path d="M1 2 Q10 1 20 2 Q30 3 40 2 Q50 1 59 2" stroke="#00A868" strokeWidth="3" strokeLinecap="round" />
               </svg>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <a href="#" className="text-[20px] font-medium" style={{ color: '#1A1A1A' }}>
                 <span style={{ color: '#1A73E8' }}>{company.website}</span>
               </a>
@@ -139,7 +139,7 @@ export default function CompanyDetail() {
           </div>
 
           {/* Row 2, Col 2 - Connect Form */}
-          <div className="rounded-lg p-8 mt-12">
+          <div className="rounded-lg px-2 py-8 md:p-8 mt-12">
             <h3 className="block w-fit mx-auto text-2xl font-bold uppercase tracking-wider mb-8 border-b-2 border-[#1A1A1A] pb-1">
               GET INTRODUCED TO {company.name}
             </h3>
@@ -149,7 +149,7 @@ export default function CompanyDetail() {
               </p>
             ) : (
             <form onSubmit={handleSubmit}>
-            <div className="grid grid-cols-2 gap-x-10 gap-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
               <LiquidSelect
                 placeholder="Partnership type"
                 value={partnershipType}

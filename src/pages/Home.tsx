@@ -7,13 +7,13 @@ export default function Home() {
       {/* Hero Section */}
       <section className="flex flex-col items-center justify-center text-center pt-6 pb-10 min-h-[calc(100vh-5.375rem)]">
         {/* Bridge Drawing */}
-        <img src="/assets/BRIDG.png" alt="Bridge sketch" className="w-auto max-w-[750px] max-h-[22vh] mb-6" />
+        <img src="/assets/BRIDG.png" alt="Bridge sketch" className="w-auto max-w-[min(100%,750px)] max-h-[22vh] mb-6" />
 
         {/* Tagline */}
         <img
           src="/assets/Main_BRIDG_Banner.png"
           alt="a BRIDG for Unbacked Founders to become LEGENDARY."
-          className="w-auto max-w-2xl md:max-w-3xl mb-8"
+          className="w-auto max-w-[min(100%,48rem)] mb-8"
         />
 
         {/* CTA Buttons */}
@@ -28,7 +28,7 @@ export default function Home() {
       </section>
 
       {/* Mission Statement Section */}
-      <section className="relative -mx-6 md:-mx-12">
+      <section className="relative -mx-6 md:-mx-12 overflow-hidden">
         <div
           className="w-full min-h-[420px] md:min-h-[560px] py-16 px-6 md:px-12 text-center flex flex-col items-center justify-center"
           style={{ backgroundColor: '#2D2D2D' }}

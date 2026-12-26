@@ -90,7 +90,7 @@ export default function LiquidSelect({ value, onChange, options, placeholder, tr
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search..."
-                  className="w-full bg-transparent text-sm text-[#1A1A1A] outline-none placeholder:text-[#999]"
+                  className="w-full bg-transparent text-base md:text-sm text-[#1A1A1A] outline-none placeholder:text-[#999]"
                 />
               </div>
             )}

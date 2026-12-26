@@ -15,6 +15,25 @@ const advisors = [
   { name: 'ADVISOR FOUR', color: '#707070', desc: 'Placeholder advisor bio. Add real advisor details here.' },
 ];
 
+/* Computer: text sits on the picture. Phone and tablet: text sits below it, so it stays readable. */
+function PersonCard({ name, color, desc }: { name: string; color: string; desc: string }) {
+  return (
+    <div className="relative flex flex-col lg:aspect-[1/1.1] lg:justify-end lg:p-8">
+      <div
+        className="aspect-[1/1.1] rounded-2xl bg-cover bg-center lg:absolute lg:inset-0 lg:aspect-auto lg:rounded-none"
+        style={{ backgroundColor: color, backgroundImage: 'url(/assets/836.jpg)' }}
+      />
+      <div className="hidden lg:block absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+      <h3 className="relative mt-5 lg:mt-0 text-3xl lg:text-5xl font-bold text-[#00A868] uppercase tracking-wide">
+        {name}
+      </h3>
+      <p className="relative mt-2 lg:mt-4 text-lg lg:text-xl text-[#1A1A1A] lg:text-[#00A868] leading-relaxed lg:max-w-[380px]">
+        {desc}
+      </p>
+    </div>
+  );
+}
+
 export default function Team() {
   return (
     <PageLayout>
@@ -35,18 +54,7 @@ export default function Team() {
               key={member.slug}
               className="group block w-full md:w-[calc(50%-3rem)] max-w-[520px] rounded-2xl overflow-hidden transition-transform duration-300 hover:-translate-y-1"
             >
-              <div
-                className="aspect-[1/1.1] flex flex-col justify-end p-8 relative bg-cover bg-center"
-                style={{ backgroundColor: member.color, backgroundImage: 'url(/assets/836.jpg)' }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                <h3 className="relative text-4xl md:text-5xl font-bold text-[#00A868] uppercase tracking-wide">
-                  {member.name}
-                </h3>
-                <p className="relative text-lg md:text-xl mt-4 text-[#00A868] leading-relaxed max-w-[380px]">
-                  {member.desc}
-                </p>
-              </div>
+              <PersonCard name={member.name} color={member.color} desc={member.desc} />
             </Link>
           ))}
         </div>
@@ -68,18 +76,7 @@ export default function Team() {
               key={advisor.name}
               className="block w-full md:w-[calc(50%-3rem)] max-w-[520px] rounded-2xl overflow-hidden"
             >
-              <div
-                className="aspect-[1/1.1] flex flex-col justify-end p-8 relative bg-cover bg-center"
-                style={{ backgroundColor: advisor.color, backgroundImage: 'url(/assets/836.jpg)' }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                <h3 className="relative text-4xl md:text-5xl font-bold text-[#00A868] uppercase tracking-wide">
-                  {advisor.name}
-                </h3>
-                <p className="relative text-lg md:text-xl mt-4 text-[#00A868] leading-relaxed max-w-[380px]">
-                  {advisor.desc}
-                </p>
-              </div>
+              <PersonCard name={advisor.name} color={advisor.color} desc={advisor.desc} />
             </div>
           ))}
         </div>

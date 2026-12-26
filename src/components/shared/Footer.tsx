@@ -23,16 +23,16 @@ export default function Footer({ noGap }: { noGap?: boolean }) {
 
           {/* Right group - Links */}
           <div className="flex gap-8 md:gap-20 md:mr-10 lg:mr-16">
-            <div className="flex flex-col gap-2 text-sm md:text-base">
-              <Link to="/about" className="hover:opacity-70 transition-opacity font-serif font-semibold uppercase tracking-wider">ABOUT</Link>
-              <Link to="/careers" className="hover:opacity-70 transition-opacity font-serif font-semibold uppercase tracking-wider">CAREER</Link>
-              <Link to="/faq" className="hover:opacity-70 transition-opacity font-serif font-semibold uppercase tracking-wider">FAQS</Link>
+            <div className="flex flex-col md:gap-2 text-sm md:text-base">
+              <Link to="/about" className="py-3 md:py-0 hover:opacity-70 transition-opacity font-serif font-semibold uppercase tracking-wider">ABOUT</Link>
+              <Link to="/careers" className="py-3 md:py-0 hover:opacity-70 transition-opacity font-serif font-semibold uppercase tracking-wider">CAREER</Link>
+              <Link to="/faq" className="py-3 md:py-0 hover:opacity-70 transition-opacity font-serif font-semibold uppercase tracking-wider">FAQS</Link>
             </div>
 
-            <div className="flex flex-col gap-2 text-sm md:text-base">
-              <Link to="/privacy" className="hover:opacity-70 transition-opacity font-serif font-semibold uppercase tracking-wider">PRIVACY</Link>
-              <Link to="/terms" className="hover:opacity-70 transition-opacity font-serif font-semibold uppercase tracking-wider">T&C</Link>
-              <Link to="/contact" className="hover:opacity-70 transition-opacity font-serif font-semibold uppercase tracking-wider">CONTACT</Link>
+            <div className="flex flex-col md:gap-2 text-sm md:text-base">
+              <Link to="/privacy" className="py-3 md:py-0 hover:opacity-70 transition-opacity font-serif font-semibold uppercase tracking-wider">PRIVACY</Link>
+              <Link to="/terms" className="py-3 md:py-0 hover:opacity-70 transition-opacity font-serif font-semibold uppercase tracking-wider">T&C</Link>
+              <Link to="/contact" className="py-3 md:py-0 hover:opacity-70 transition-opacity font-serif font-semibold uppercase tracking-wider">CONTACT</Link>
             </div>
           </div>
         </div>
